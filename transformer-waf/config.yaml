@@ -16,7 +16,7 @@ training:
   early_stopping_patience: 5
 
 detection:
-  threshold: 3.0565
+  threshold: 3.3274
   batch_size: 16
   max_latency_ms: 50
 

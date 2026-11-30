@@ -124,9 +124,9 @@
     const btn = document.getElementById("themeToggle");
     if (!btn) return;
     btn.addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-      const next = cur === "light" ? "dark" : "light";
-      if (next === "light") document.documentElement.setAttribute("data-theme", "light");
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = cur === "dark" ? "light" : "dark";
+      if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
       else document.documentElement.removeAttribute("data-theme");
       try { localStorage.setItem("waf_theme", next); } catch (e) { /* ignore */ }
     });

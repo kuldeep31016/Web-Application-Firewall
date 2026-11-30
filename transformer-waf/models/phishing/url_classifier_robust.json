@@ -1,9 +1,9 @@
 {
   "variant": "robust",
-  "trained_at": "2026-09-16T22:02:07",
-  "train_seconds": 913.4,
+  "trained_at": "2026-12-01T01:29:25",
+  "train_seconds": 53.5,
   "train_config": {
-    "epochs": 3,
+    "epochs": 2,
     "batch_size": 256,
     "lr": 0.0005,
     "max_len": 48,
@@ -14,38 +14,32 @@
     "ff_dim": 256,
     "dropout": 0.1,
     "seed": 42,
-    "max_train_samples": null,
+    "max_train_samples": 20000,
     "aug_max_rate": 0.5,
     "aug_representation": "missing_token",
     "device": "cpu"
   },
-  "n_train": 164754,
+  "n_train": 20000,
   "n_val": 23536,
   "vocab_path": "models/phishing/vocab.json",
   "vocab_tokens": 8000,
+  "vocab_sha256": "9cca25b3a486eda83ed210f601feeb645cda119c142b4728a2d96a4b6f70b783",
   "dataset_sha256": "1b9cc330ff60e70fe698e6cecff4f02be2d99fecabd9134d5f2d56524b94d6ae",
   "dataset_path": "data/phishing/urls.csv",
   "history": [
     {
       "epoch": 1,
-      "train_loss": 0.140776041449736,
-      "val_accuracy": 0.9973657375934738,
-      "val_f1": 0.9969068050289364
+      "train_loss": 0.23848914109830616,
+      "val_accuracy": 0.9936267845003399,
+      "val_f1": 0.9924819566960705
     },
     {
       "epoch": 2,
-      "train_loss": 0.11405193622322371,
-      "val_accuracy": 0.9971532970768185,
-      "val_f1": 0.9966558522585475
-    },
-    {
-      "epoch": 3,
-      "train_loss": 0.11139253020194007,
-      "val_accuracy": 0.9978755948334467,
-      "val_f1": 0.9975067318240749
+      "train_loss": 0.14708276093006134,
+      "val_accuracy": 0.996176070700204,
+      "val_f1": 0.9955026983809714
     }
   ],
-  "best_val_f1": 0.9975067318240749,
-  "mitigation": "missing_information_augmentation",
-  "vocab_sha256": "a79f7bed48ece41b1549e37e15ebf20c31ff32eeb0d529a36d882e011541a01d"
+  "best_val_f1": 0.9955026983809714,
+  "mitigation": "missing_information_augmentation"
 }

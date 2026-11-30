@@ -1,6 +1,39 @@
 /* Transformer WAF / Robust Phishing Detection — shared UI stylesheet (dark default, light via data-theme) */
 
-:root {
+/* Default theme: warm "paper & espresso" — cream surfaces, brown accents.
+   Dark mode is opt-in via data-theme="dark". */
+:root, :root[data-theme="light"] {
+  --bg: #f6f1e9;
+  --bg-soft: #efe8db;
+  --surface: #fffdf9;
+  --surface-2: #f4ede1;
+  --surface-3: #e9dfce;
+  --navy: #3a2c1e;
+  --navy-2: #4a3827;
+  --line: #e6dccb;
+  --line-strong: #d6c7ac;
+  --ink: #2b211a;
+  --ink-2: #6f6151;
+  --ink-3: #9c8d79;
+  --accent: #a06a35;
+  --accent-2: #c08a4f;
+  --accent-deep: #7f5124;
+  --accent-soft: #f1e5d1;
+  --danger: #b23b2e;
+  --danger-soft: #f6e2dd;
+  --success: #3d7d4e;
+  --success-soft: #e3eedf;
+  --warn: #a9791d;
+  --warn-soft: #f5ead1;
+  --glow: none;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 2px rgba(74,53,30,.06), 0 10px 28px rgba(74,53,30,.08);
+  --scheme: light;
+}
+:root[data-theme="dark"] {
   --bg: #050a16;
   --bg-soft: #081127;
   --surface: #0b1529;
@@ -13,55 +46,24 @@
   --ink: #eef3ff;
   --ink-2: #a3b3d6;
   --ink-3: #6f80a8;
-  --accent: #2f7bff;
-  --accent-2: #4fb3ff;
-  --accent-deep: #1f5fd6;
-  --accent-soft: rgba(47, 123, 255, 0.14);
+  --accent: #e0a35e;
+  --accent-2: #f0bd82;
+  --accent-deep: #c98a45;
+  --accent-soft: rgba(224, 163, 94, 0.14);
   --danger: #ff4d5e;
   --danger-soft: rgba(255, 77, 94, 0.14);
   --success: #22d37b;
   --success-soft: rgba(34, 211, 123, 0.14);
   --warn: #ffb547;
   --warn-soft: rgba(255, 181, 71, 0.14);
-  --glow: 0 0 0 1px rgba(47,123,255,.25), 0 0 24px rgba(47,123,255,.25);
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --radius: 8px;
-  --radius-lg: 14px;
+  --glow: 0 0 0 1px rgba(224,163,94,.25), 0 0 24px rgba(224,163,94,.22);
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
   --scheme: dark;
 }
-:root[data-theme="light"] {
-  --bg: #ffffff;
-  --bg-soft: #f4f7fd;
-  --surface: #ffffff;
-  --surface-2: #f3f6fc;
-  --surface-3: #e7edf8;
-  --navy: #0a1224;
-  --navy-2: #111d3a;
-  --line: #e1e7f2;
-  --line-strong: #c3cee3;
-  --ink: #0b1a33;
-  --ink-2: #4b5b76;
-  --ink-3: #8592a8;
-  --accent: #1f6cff;
-  --accent-2: #2f8dff;
-  --accent-deep: #1653cc;
-  --accent-soft: #e8f0ff;
-  --danger: #d8323f;
-  --danger-soft: #fdeaec;
-  --success: #158a52;
-  --success-soft: #e4f6ec;
-  --warn: #a35f00;
-  --warn-soft: #fff3df;
-  --glow: none;
-  --shadow: 0 1px 2px rgba(11,26,51,.05), 0 6px 18px rgba(11,26,51,.06);
-  --scheme: light;
-}
 
 * { box-sizing: border-box; }
-html { color-scheme: dark; }
-:root[data-theme="light"] { color-scheme: light; }
+html { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 body {
   margin: 0;
   background: var(--bg);
@@ -278,8 +280,8 @@ td.delta-pos { color: var(--success); }
 }
 
 /* ---- Analytics page (an-*) ---- */
-:root { --c-normal: #2f7bff; --c-anom: #f03e4f; }
-:root[data-theme="light"] { --c-normal: #1f6cff; --c-anom: #d8323f; }
+:root, :root[data-theme="light"] { --c-normal: #5b7fa6; --c-anom: #b23b2e; }
+:root[data-theme="dark"] { --c-normal: #6aa7f8; --c-anom: #f03e4f; }
 .an-filters { margin-bottom: 16px; }
 .an-filters .field { margin-bottom: 0; }
 .an-filters .row .field { min-width: 130px; }
