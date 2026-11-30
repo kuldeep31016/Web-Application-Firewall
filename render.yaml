@@ -1,0 +1,19 @@
+# Render Blueprint — deploy the Transformer WAF as a free web service.
+# In Render: New + -> Blueprint -> connect this GitHub repo -> Apply.
+services:
+  - type: web
+    name: transformer-waf
+    runtime: python
+    plan: free
+    rootDir: transformer-waf
+    # CPU-only PyTorch (small, fast); torch is then already satisfied for requirements.txt.
+    buildCommand: "pip install --upgrade pip && pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt"
+    # One worker to stay within the 512 MB free-tier memory; honour Render's $PORT.
+    startCommand: "mkdir -p logs/detection_logs logs/nginx && uvicorn src.api.detection_api:app --host 0.0.0.0 --port $PORT --workers 1"
+    envVars:
+      - key: PYTHONPATH
+        value: "."
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: WAF_API_KEY
+        value: "dev-key"
